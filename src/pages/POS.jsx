@@ -1,71 +1,36 @@
 import React, { useState } from 'react';
-import { Button } from '../components/Button';
-import { Card } from '../components/Card';
 
 const MOCK_PRODUCTS = [
-  { id: 1, name: 'Kopi Hitam', price: 15000 },
-  { id: 2, name: 'Roti Bakar', price: 20000 },
-  { id: 3, name: 'Nasi Goreng', price: 25000 },
-  { id: 4, name: 'Teh Manis', price: 5000 },
+  { id: 1, name: 'KOPI HITAM', price: 15000, color: 'bg-cyan-300' },
+  { id: 2, name: 'ROTI BAKAR', price: 20000, color: 'bg-orange-400' },
+  { id: 3, name: 'NASI GORENG', price: 25000, color: 'bg-green-400' },
+  { id: 4, name: 'TEH MANIS', price: 5000, color: 'bg-pink-400' },
 ];
 
 const POS = () => {
   const [cart, setCart] = useState([]);
 
-  const addToCart = (product) => {
-    setCart([...cart, { ...product, cartId: Date.now() }]);
-  };
-
-  const removeFromCart = (cartId) => {
-    setCart(cart.filter(item => item.cartId !== cartId));
-  };
-
-  const total = cart.reduce((sum, item) => sum + item.price, 0);
+  const addToCart = (p) => setCart([...cart, { ...p, cartId: Date.now() }]);
 
   return (
-    <div className="p-6 grid grid-cols-1 md:grid-cols-3 gap-8">
-      {/* Product List */}
-      <div className="md:col-span-2">
-        <h1 className="text-4xl font-black mb-8 uppercase">Menu Item</h1>
-        <div className="grid grid-cols-2 gap-4">
-          {MOCK_PRODUCTS.map(p => (
-            <Card key={p.id}>
-              <div className="flex justify-between items-center">
-                <div>
-                  <p className="font-bold text-lg">{p.name}</p>
-                  <p className="text-gray-600">Rp {p.price.toLocaleString()}</p>
-                </div>
-                <Button onClick={() => addToCart(p)} variant="blue">+</Button>
-              </div>
-            </Card>
-          ))}
-        </div>
-      </div>
-
-      {/* Cart Sidebar */}
-      <div>
-        <Card title="Keranjang">
-          <div className="flex flex-col gap-4">
-            {cart.length === 0 && <p className="text-gray-400 italic">Kosong...</p>}
-            {cart.map(item => (
-              <div key={item.cartId} className="flex justify-between items-center border-b-2 border-black pb-2 border-dashed">
-                <span>{item.name}</span>
-                <div className="flex items-center gap-2">
-                  <span className="font-bold">Rp {item.price.toLocaleString()}</span>
-                  <button onClick={() => removeFromCart(item.cartId)} className="text-red-600 font-black">X</button>
-                </div>
-              </div>
-            ))}
-            
-            <div className="mt-4 pt-4 border-t-3 border-black">
-              <div className="flex justify-between text-xl font-black uppercase">
-                <span>Total</span>
-                <span>Rp {total.toLocaleString()}</span>
-              </div>
-              <Button variant="primary" onClick={() => alert('Bayar: Rp ' + total)} className="w-full mt-6">BAYAR SEKARANG</Button>
+    <div className='grid lg:grid-cols-12 gap-8 p-4'>
+      <div className='lg:col-span-8 grid sm:grid-cols-2 gap-6'>
+        {MOCK_PRODUCTS.map(p => (
+            <div key={p.id} className={p.color + ' border-[4px] border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] p-6'}>
+              <h3 className='text-3xl font-black mb-2'>{p.name}</h3>
+              <p className='text-xl font-bold mb-6'>RP {p.price.toLocaleString()}</p>
+              <button onClick={() => addToCart(p)} className='w-full bg-black text-white font-black py-3 border-[4px] border-white shadow-[4px_4px_0px_0px_rgba(255,255,255,1)] active:translate-x-1 active:translate-y-1 active:shadow-none'>TAMBAH +</button>
             </div>
-          </div>
-        </Card>
+        ))}
+      </div>
+      <div className='lg:col-span-4 bg-white border-[4px] border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] p-6 rotate-1'>
+        <h2 className='text-4xl font-black uppercase mb-6 underline decoration-wavy'>STRUK</h2>
+        {cart.map(i => <div key={i.cartId} className='flex justify-between font-bold border-b-2 border-black border-dashed pb-1 mb-2'>{i.name} <span>RP {i.price.toLocaleString()}</span></div>)}
+        <div className='bg-black text-white p-4 my-6'>
+          <p className='uppercase text-sm font-bold'>Total</p>
+          <p className='text-4xl font-black'>RP {cart.reduce((s, i) => s + i.price, 0).toLocaleString()}</p>
+        </div>
+        <button onClick={() => alert('DIBAYAR!')} className='w-full bg-[#00ff00] border-[4px] border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] py-4 text-2xl font-black hover:bg-white active:shadow-none active:translate-x-1 active:translate-y-1'>BAYAR CASH</button>
       </div>
     </div>
   );
