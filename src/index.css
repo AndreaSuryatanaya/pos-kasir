@@ -2,8 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  background-color: #ffde03;
-  color: black;
-  font-family: sans-serif;
+@layer base {
+  body {
+    @apply bg-white text-black font-mono antialiased;
+  }
+}
+
+@layer components {
+  .neo-brutal {
+    @apply border-[3px] border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all;
+  }
+  .neo-brutal-hover {
+    @apply hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[10px_10px_0px_0px_rgba(0,0,0,1)];
+  }
 }
